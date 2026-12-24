@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#143326" />
+  <meta name="description" content="Un piccolo regalo di Natale retrò in pixel art, fatto a mano." />
+  <title>Buon Natale Mia Cara</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="snow-layer" aria-hidden="true"></div>
+  <canvas class="blizzard-canvas" id="blizzard-canvas" aria-hidden="true"></canvas>
+
+  <main class="shell" id="top">
+    <header class="topbar">
+      <div class="status-pill" role="status" aria-live="polite">
+        <span class="led" aria-hidden="true"></span>
+        <span class="mono" id="status-text">SYS.READY</span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="chip-btn" id="audio-toggle" aria-pressed="false" aria-label="Attiva o disattiva audio chiptune">
+          SFX: OFF
+        </button>
+        <button type="button" class="chip-btn" id="back-btn" aria-label="Torna alla schermata precedente">
+          ◀ IND.
+        </button>
+      </div>
+    </header>
+
+    <nav class="hud-steps" aria-label="Progresso dell'avventura">
+      <button type="button" class="step-dot" data-target="screen-start" aria-label="Schermata iniziale">01</button>
+      <button type="button" class="step-dot" data-target="screen-quest" aria-label="Piccola avventura retro">02</button>
+      <button type="button" class="step-dot" data-target="screen-moment" aria-label="Momento personale">03</button>
+      <button type="button" class="step-dot" data-target="screen-finale" aria-label="Finale">04</button>
+    </nav>
+
+    <section class="crt-frame" aria-live="polite">
+      <!-- 1. SCHERMATA INIZIALE -->
+      <article class="screen is-active" id="screen-start" data-step="0">
+        <div class="badge-row">
+          <span class="pixel-badge">CART 1996</span>
+          <span class="pixel-badge rose">XMAS EDITION</span>
+        </div>
+
+        <div class="pixel-sprite-box" aria-hidden="true">
+          <svg class="pixel-tree" viewBox="0 0 16 16" shape-rendering="crispEdges">
+            <rect x="7" y="1" width="2" height="1" fill="#f7d57b"/>
+            <rect x="6" y="2" width="4" height="1" fill="#f7d57b"/>
+            <rect x="7" y="3" width="2" height="1" fill="#2f8f5b"/>
+            <rect x="5" y="4" width="6" height="2" fill="#2f8f5b"/>
+            <rect x="4" y="6" width="8" height="2" fill="#247349"/>
+            <rect x="3" y="8" width="10" height="2" fill="#2f8f5b"/>
+            <rect x="2" y="10" width="12" height="2" fill="#1e5e3c"/>
+            <rect x="6" y="12" width="4" height="2" fill="#8b4d2b"/>
+            <rect x="6" y="5" width="1" height="1" fill="#ff7aa2"/>
+            <rect x="9" y="7" width="1" height="1" fill="#f7d57b"/>
+            <rect x="5" y="9" width="1" height="1" fill="#e0485c"/>
+            <rect x="10" y="10" width="1" height="1" fill="#ff7aa2"/>
+          </svg>
+        </div>
+
+        <h1 class="pixel-title">
+          SYSTEM.OUT.PRINTLN("BUON NATALE 💙")<br />
+          <span class="accent-rose" data-slot="recipient"></span>
+        </h1>
+
+        <p class="dialogue-box">
+          <span data-slot="intro"></span>
+          <span class="cursor" aria-hidden="true">▮</span>
+        </p>
+
+        <div class="cta-stack">
+          <button type="button" class="btn btn-primary" id="start-btn">
+            ▶ APRI IL REGALO
+          </button>
+          <p class="micro-note">
+            Modalità aereo compatibile · Nessun cookie · Audio disattivato di default
+          </p>
+        </div>
+      </article>
+
+      <!-- 2. PICCOLA AVVENTURA RETRO -->
+      <article class="screen" id="screen-quest" data-step="1">
+        <div class="screen-head">
+          <span class="tag">QUEST 01/02</span>
+          <h2 class="heading">Debug del Cuore</h2>
+        </div>
+
+        <div class="terminal-card">
+          <div class="terminal-line"><span class="prompt">$</span> git status --warmth</div>
+          <div class="terminal-line dim">km_distanza: <span data-slot="distanceNote"></span></div>
+          <div class="terminal-line ok">ping_affetto: 1ms (risposta immediata)</div>
+        </div>
+
+        <p class="dialogue-box" id="quest-dialogue"></p>
+
+        <div class="choice-list" role="group" aria-label="Scegli un oggetto da ispezionare">
+          <button type="button" class="choice-btn" data-choice="patch">
+            <span class="choice-key">[A]</span>
+            <span>Ispeziona il <strong>Patch Ricordo</strong></span>
+          </button>
+          <button type="button" class="choice-btn" data-choice="easter">
+            <span class="choice-key">[B]</span>
+            <span>Apri il <strong>Commento // TODO</strong></span>
+          </button>
+          <button type="button" class="choice-btn" data-choice="potion">
+            <span class="choice-key">[C]</span>
+            <span>Raccogli la <strong>Pozione Cioccolata</strong></span>
+          </button>
+        </div>
+
+        <div class="loot-box" id="quest-loot" hidden>
+          <div class="loot-title" id="loot-title"></div>
+          <p class="loot-body" id="loot-body"></p>
+        </div>
+
+        <div class="nav-row">
+          <button type="button" class="btn btn-secondary" data-go="screen-start">◀ Inizio</button>
+          <button type="button" class="btn btn-primary" data-go="screen-moment">Avanti ▶</button>
+        </div>
+      </article>
+
+      <!-- 3. MOMENTO PERSONALE -->
+      <article class="screen" id="screen-moment" data-step="2">
+        <div class="screen-head">
+          <span class="tag rose">SAVE POINT</span>
+          <h2 class="heading">Vicino, anche da lontano</h2>
+        </div>
+
+        <p class="dialogue-box" data-slot="proximityMessage"></p>
+
+        <div class="action-grid">
+          <button type="button" class="action-card" id="hug-btn">
+            <span class="action-icon" aria-hidden="true">🫂</span>
+            <span class="action-label">Abbraccio virtuale</span>
+            <span class="action-count" id="hug-counter">0 inviati</span>
+          </button>
+
+          <button type="button" class="action-card" id="kiss-btn">
+            <span class="action-icon" aria-hidden="true">💋</span>
+            <span class="action-label">Bacio a 8-bit</span>
+            <span class="action-count" id="kiss-counter">0 inviati</span>
+          </button>
+        </div>
+
+        <div class="whisper-box" id="moment-output" role="status" aria-live="polite">
+          Tocca un pulsante qui sopra per attivare il gesto.
+        </div>
+
+        <div class="tease-card">
+          <div class="tease-head">
+            <span class="mono">WARN: OVERHEAT_DETECTED</span>
+            <button type="button" class="mini-btn" id="tease-toggle" aria-expanded="false">
+              Sblocca battuta
+            </button>
+          </div>
+          <p class="tease-text" id="tease-text" hidden></p>
+        </div>
+
+        <div class="nav-row">
+          <button type="button" class="btn btn-secondary" data-go="screen-quest">◀ Avventura</button>
+          <button type="button" class="btn btn-primary" data-go="screen-finale">Finale ▶</button>
+        </div>
+      </article>
+
+      <!-- 4. FINALE -->
+      <article class="screen" id="screen-finale" data-step="3">
+        <div class="screen-head">
+          <span class="tag gold">ENDING ★</span>
+          <h2 class="heading">Buone feste, <span class="accent-rose" data-slot="recipient"></span></h2>
+        </div>
+
+        <p class="dialogue-box" data-slot="finaleMessage"></p>
+
+        <div class="credits-box">
+          <div class="credits-line"><span>CODED WITH</span><strong data-slot="sender"></strong></div>
+          <div class="credits-line"><span>MEMORY SLOT</span><span id="session-summary"></span></div>
+        </div>
+
+        <div class="cta-stack">
+          <button type="button" class="btn btn-primary" id="replay-btn">
+            ↻ RIGIOCA DALL'INIZIO
+          </button>
+          <div class="nav-row">
+            <button type="button" class="btn btn-secondary" data-go="screen-moment">◀ Riapri gesto</button>
+            <button type="button" class="btn btn-secondary" data-go="screen-quest">◀ Rivedi quest</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <span class="mono">JUST ME AND YOU</span>
+    </footer>
+  </main>
+
+  <!-- =====================================================================
+       SEZIONE DI PERSONALIZZAZIONE (MODIFICA QUI I TUOI TESTI)
+       Sostituisci i segnaposto tra parentesi quadre con i tuoi dettagli.
+       ===================================================================== -->
+  <script id="gift-config-data" type="application/json">
+  {
+    "recipient": "CARMENCITA",
+    "sender": "Anon // 0x00",
+    "intro": "Questo è il mio piccolo pensiero per il tuo regalo di natale, Spero solo che tu lo possa passare con famiglia e con chi ti vuole davvero bene ❤️",
+    "distanceNote": "chilometri ignorati dal routing, zero latenza sul battito",
+    "questIntro": "Scegli quello che vuoi",
+    "patchTitle": "PATCH RICORDO",
+    "patchBody": "Smettila di dire che sei stronza che in realtà non lo sei. Hai dei sorrisi contagiosi, sei forte, e nei tuoi momenti più difficili non molli la presa ma vai avanti senza lamentarti. Sappi che per questo un po' ti invidio pero sicuramente posso solo dirti: GRAZIE (p.s speravo di conoscerti prima)",
+    "easterTitle": "// TODO: DA RIFARE DAL VIVO",
+    "easterBody": "Avvicina le sedie e facciamo un bel progetto che ci possa sistemare per la vita e facciamoli tutti tremare sotto i nostri piedi. (Suona molto dittatoriale però certa gente merita solo di essere presa a mazzate quindi sarei felice di darle assieme a te)",
+    "potionTitle": "POZIONE CIOCCOLATA CALDA",
+    "potionBody": "Tazza bollente, calzettoni spessi e la scusa perfetta per restare fermi un'altra mezz'ora.",
+    "proximityMessage": "Non serve un nome in calce per capire chi sta aspettando che tu apra la porta o risponda a un messaggio: sono sempre sul canale di fianco.",
+    "teaseJoke": "Prometto di fare il bravo finché restano accese le lucine dell'albero... poi lascio che sia il buio a fare il refactoring.",
+    "finaleMessage": "Nessuna firma, nessun badge, solo la certezza che il mio posto preferito resta sempre dove ti fermi tu.",
+    "hugReplies": [
+      "Braccia intorno alle spalle, mento appoggiato dove non arriva il freddo (le tue tette) e zero fretta di sciogliere il commit (stai attenta che se no ci scottiamo).",
+      "Ti stringo come quando fuori c'è la nebbia fitta e dentro l'unica cosa che conta è il tuo respiro.",
+      "Un abbraccio lungo da manuale, di quelli che azzerano la latenza e rimettono a posto anche una giornata storta.",
+      "Mani tra il maglione e la schiena, giusto il tempo di farti sentire che non sei mai sola davanti allo schermo.",
+      "Ti avvolgo in un abbraccio caldo come una coperta appena uscita dall'asciugatrice, senza chiedere il permesso al protocollo.",
+      "Appoggio la fronte sulla tua per un secondo: niente notifiche, niente urgenze, solo silenzio condiviso.",
+      "Un abbraccio stretto ma morbido, come un `try { restare(); }` che non lancia mai eccezioni.",
+      "Ti tengo lì finché le spalle non scendono del tutto e il Natale smette di essere solo una data sul calendario.",
+      "Se potessi fare `scp` su me stesso, arriverei direttamente tra le tue braccia con le mani già calde.",
+      "Un abbraccio di quelli che sanno di casa, di risate soffocate e di un posto sicuro in cui tornare."
+    ],
+    "kissReplies": [
+      "Un bacio lento sulle labbra che fa saltare il v-sync e ti lascia addosso il calore per tutto il turno.",
+      "Un bacio leggero sull'angolo del sorriso, come un commento lasciato apposta per farti arrossire.",
+      "Ti sfioro la nuca e ti lascio un bacio corto, preciso, da replay infinito.",
+      "Un bacio rubato mentre fingi di leggere l'ultima riga di codice, con la promessa di continuare dopo.",
+      "Caldo, calmo e fuori scala rispetto al framerate: il tipo di bacio che ti fa dimenticare l'ora.",
+      "Un bacio sulle tempie per spegnere i pensieri pesanti e uno sulle labbra per riaccendere la voglia di ridere.",
+      "Piccolo, complice, a 8-bit solo nell'estetica: nella realtà ha tutto il tempo del mondo.",
+      "Un bacio che sa di cannella, notte fonda e quel mezzo secondo in cui nessuno dei due si muove.",
+      "Ti prendo il viso tra le mani e ti lascio un bacio lento, come un `return true;` che chiude tutto alla perfezione.",
+      "Un bacio discreto sotto le lucine, di quelli che restano addosso anche quando riapri gli occhi."
+    ]
+  }
+  </script>
+
+  <script src="app.js"></script>
+</body>
+</html>
