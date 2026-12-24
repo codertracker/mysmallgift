@@ -217,7 +217,7 @@ body {
 
 .pixel-title {
   margin: 0;
-  font-size: clamp(1.45rem, 6vw, 1.9rem);
+  font-size: 17px;
   line-height: 1.15;
   letter-spacing: 0.04em;
   text-transform: uppercase;
